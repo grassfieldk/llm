@@ -73,16 +73,19 @@ const destinations = [
   { directory: ".codex", instructionFile: "AGENTS.md" },
   { directory: ".claude", instructionFile: "CLAUDE.md" },
   { directory: ".copilot", instructionFile: "copilot-instructions.md" },
+  { directory: ".agents" },
 ];
 
 for (const targetHome of homes) {
   for (const destination of destinations) {
     const targetDirectory = path.join(targetHome, destination.directory);
     await mkdir(targetDirectory, { recursive: true });
-    await copyFile(
-      instructions,
-      path.join(targetDirectory, destination.instructionFile),
-    );
+    if (destination.instructionFile) {
+      await copyFile(
+        instructions,
+        path.join(targetDirectory, destination.instructionFile),
+      );
+    }
 
     const targetSkills = path.join(targetDirectory, "skills");
     await mkdir(targetSkills, { recursive: true });
@@ -97,5 +100,5 @@ for (const targetHome of homes) {
 }
 
 console.log(
-  `指示を ${homes.length} 環境、${destinations.length} ツールへ同期し、${skillNames.length} 個のスキルをコピーしました`,
+  `${homes.length} 環境へ指示を ${destinations.filter((destination) => destination.instructionFile).length} ツール、${skillNames.length} 個のスキルを ${destinations.length} ツールに同期しました`,
 );
