@@ -1,6 +1,6 @@
 ---
 name: markdown
-description: Markdown 文書の作成や編集で、書式を統一する。
+description: Markdown 文書の作成や編集における書式ルール
 ---
 
 ## サンプル Markdown

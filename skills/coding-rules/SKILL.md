@@ -1,6 +1,6 @@
 ---
 name: coding-rules
-description: コードの作成や修正で、共通のコーディングルールに従う。
+description: コードの作成や修正における共通コーディングルール
 ---
 
 ## AGENTS.md

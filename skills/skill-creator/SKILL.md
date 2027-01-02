@@ -1,6 +1,6 @@
 ---
 name: skill-creator
-description: スキルの作成や改善を行い、動作の評価や呼び出されやすさの調整まで進める。
+description: スキルの作成や改善を行う
 ---
 
 # Skill Creator

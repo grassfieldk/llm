@@ -1,6 +1,6 @@
 ---
 name: doc-writer-ja
-description: README や手順書などの日本語の技術文書を、正確で読みやすい文章に仕上げる。
+description: README や手順書などの日本語の技術文書を、正確で読みやすい文章に仕上げる
 ---
 
 ## 書式・表現
