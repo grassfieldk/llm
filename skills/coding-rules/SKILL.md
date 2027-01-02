@@ -1,6 +1,6 @@
 ---
 name: coding-rules
-description: コーディングルール集。スクリプトやプログラムを生成する際に参照すること。
+description: コードの作成や修正で、共通のコーディングルールに従う。
 ---
 
 ## AGENTS.md
