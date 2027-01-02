@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { cp, copyFile, mkdir, readdir, stat } from "node:fs/promises";
+import { cp, copyFile, mkdir, mkdtemp, readdir, rename, stat } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -70,7 +70,7 @@ for (const entry of skillEntries) {
 }
 
 const destinations = [
-  { directory: ".codex", instructionFile: "AGENTS.md" },
+  { directory: ".codex", instructionFile: "AGENTS.md", sharedSkills: true },
   { directory: ".claude", instructionFile: "CLAUDE.md" },
   { directory: ".copilot", instructionFile: "copilot-instructions.md" },
   { directory: ".agents" },
@@ -87,6 +87,8 @@ for (const targetHome of homes) {
       );
     }
 
+    if (destination.sharedSkills) continue;
+
     const targetSkills = path.join(targetDirectory, "skills");
     await mkdir(targetSkills, { recursive: true });
     for (const skillName of skillNames) {
@@ -96,6 +98,22 @@ for (const targetHome of homes) {
         { recursive: true, force: true },
       );
     }
+  }
+
+  let backupDirectory;
+  for (const skillName of skillNames) {
+    const legacySkill = path.join(targetHome, ".codex/skills", skillName);
+    try {
+      await stat(legacySkill);
+    } catch (error) {
+      if (error.code === "ENOENT") continue;
+      throw error;
+    }
+    backupDirectory ??= await mkdtemp(path.join(targetHome, ".codex/skills-backup-"));
+    await rename(legacySkill, path.join(backupDirectory, skillName));
+  }
+  if (backupDirectory) {
+    console.log(`重複する旧スキルを ${backupDirectory} へ退避しました`);
   }
 }
 
